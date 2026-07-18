@@ -8,71 +8,49 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   TextEditingController _searchController = TextEditingController();
-
-  // 1. ตั้งค่าเริ่มต้นให้ไม่มีการเลือกตัวกรองใดๆ
   String _selectedCategory = '';
   String _selectedHealthFilter = '';
 
-  // 2. ฟังก์ชันจำลองการกรองข้อมูลและ AI แนะนำทางเลือก
   List<Map<String, dynamic>> get _filteredRestaurants {
     String query = _searchController.text.trim();
+    if (query.isEmpty && _selectedCategory.isEmpty && _selectedHealthFilter.isEmpty) return [];
 
-    // ถ้ายังไม่พิมพ์อะไร และไม่ได้กดตัวกรองอะไรเลย ให้คืนค่าลิสต์ว่าง
-    if (query.isEmpty &&
-        _selectedCategory.isEmpty &&
-        _selectedHealthFilter.isEmpty) {
-      return [];
-    }
-
-    // -----------------------------------------------------------------
-    // ซีนาริโอจำลองความฉลาดของ AI (ตามที่คุณต้องการเป๊ะ!)
-    // ค้นหา "ไก่ทอด" + ตัวกรอง "แคลอรี่ต่ำ" หรือ "อาหารคลีน"
-    // -----------------------------------------------------------------
     if (query.contains('ไก่ทอด') &&
-        (_selectedHealthFilter == 'แคลอรี่ต่ำ' ||
-            _selectedCategory == 'อาหารคลีน')) {
+        (_selectedHealthFilter == 'แคลอรี่ต่ำ' || _selectedCategory == 'อาหารคลีน')) {
       return [
         {
           'name': 'ร้านอร่อยเพื่อสุขภาพ',
           'type': 'อาหารไทย',
           'desc': 'เน้นวัตถุดิบสดใหม่ ปรุงรสอ่อน เหมาะสำหรับผู้ควบคุมน้ำหนัก',
           'score': '4.8',
-          'image':
-              'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
-          // ป้ายเตือนจาก AI
-          'aiNote':
-              'AI แนะนำ: ทางร้านมีเมนู "อกไก่อบสมุนไพรไร้น้ำมัน" ซึ่งแคลอรี่ต่ำและเป็นทางเลือกแทนไก่ทอดได้ค่ะ',
+          'image': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+          'aiNote': 'AI แนะนำ: ทางร้านมีเมนู "อกไก่อบสมุนไพรไร้น้ำมัน" ซึ่งแคลอรี่ต่ำและเป็นทางเลือกแทนไก่ทอดได้ค่ะ',
         },
         {
           'name': 'สลัดบาร์ "ใบเขียว"',
           'type': 'สลัดและอาหารตะวันตก',
           'desc': 'สร้างสลัดของคุณเอง เลือกท็อปปิ้งเพื่อสุขภาพได้ตามใจ',
           'score': '4.7',
-          'image':
-              'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
-          'aiNote':
-              'AI แนะนำ: ลองเปลี่ยนจากไก่ทอด เป็น "สลัดอกไก่ย่างพริกไทยดำ" เพื่อคุมแคลอรี่ดูสิคะ',
+          'image': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
+          'aiNote': 'AI แนะนำ: ลองเปลี่ยนจากไก่ทอด เป็น "สลัดอกไก่ย่างพริกไทยดำ" เพื่อคุมแคลอรี่ดูสิคะ',
         },
       ];
     }
 
-    // ซีนาริโอทั่วไป (ดึงข้อมูลจำลองมาโชว์)
     return [
       {
         'name': 'ร้านอาหารญี่ปุ่น "ซูชิฟิต"',
         'type': 'อาหารญี่ปุ่น',
         'desc': 'ซูชิและซาซิมิสดใหม่ มีตัวเลือกข้าวกล้องและเมนูปลาเพื่อสุขภาพ',
         'score': '4.5',
-        'image':
-            'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&q=80',
+        'image': 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&q=80',
       },
       {
         'name': 'คาเฟ่ "โอ๊ตมีล"',
         'type': 'อาหารเช้าและเบเกอรี่',
         'desc': 'เมนูอาหารเช้าเน้นไฟเบอร์สูง พร้อมเบเกอรี่ธัญพืช',
         'score': '4.2',
-        'image':
-            'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
+        'image': 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
       },
     ];
   }
@@ -82,101 +60,123 @@ class _SearchScreenState extends State<SearchScreen> {
     List<Map<String, dynamic>> results = _filteredRestaurants;
 
     return Scaffold(
-      backgroundColor: Color(0xFFF9FAFB),
+      backgroundColor: const Color(0xFFF9FAFB),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ---------------------------------------------------------
-          // Header ส่วนค้นหา
-          // ---------------------------------------------------------
+          // Header
           Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFFFFE082), Color(0xFFFFD180)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(24),
+                bottomRight: Radius.circular(24),
+              ),
+            ),
             padding: EdgeInsets.only(
-              top: MediaQuery.of(context).padding.top + 10,
+              top: MediaQuery.of(context).padding.top + 12,
               left: 20,
               right: 20,
               bottom: 20,
             ),
-            decoration: BoxDecoration(color: Color(0xFFF2C94C)),
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // โลโก้ และปุ่มย้อนกลับ
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: Icon(
-                            Icons.arrow_back,
-                            color: Colors.white,
-                            size: 24,
-                          ),
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.8),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        SizedBox(width: 15),
-                        Container(
-                          width: 35,
-                          height: 35,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                            image: DecorationImage(
-                              image: AssetImage('assets/Logo.png'),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                      ],
+                        child: const Icon(Icons.arrow_back_ios_new, color: Color(0xFF6B4500), size: 18),
+                      ),
                     ),
-                    Icon(
-                      Icons.filter_alt_outlined,
-                      color: Colors.white,
-                      size: 28,
+                    const SizedBox(width: 12),
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                        image: const DecorationImage(
+                          image: AssetImage('assets/Logo.png'),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.8),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(Icons.filter_alt_outlined, color: Color(0xFF6B4500), size: 20),
                     ),
                   ],
                 ),
-                SizedBox(height: 15),
-                // ช่องค้นหา (พิมพ์ได้จริง)
+                const SizedBox(height: 14),
+                // Search field
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 15),
-                  height: 45,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  height: 50,
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.06),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.search, color: Colors.grey.shade600),
-                      SizedBox(width: 10),
+                      Icon(Icons.search_rounded, color: Colors.grey.shade400, size: 22),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: TextField(
                           controller: _searchController,
-                          autofocus: true, // ให้คีย์บอร์ดเด้งขึ้นมาเลย
-                          onChanged: (value) {
-                            setState(() {}); // สั่งรีเฟรชหน้าจอตอนพิมพ์
-                          },
+                          autofocus: true,
+                          onChanged: (value) => setState(() {}),
                           decoration: InputDecoration(
                             hintText: 'ค้นหาร้านอาหารหรือเมนูสุขภาพ...',
-                            hintStyle: TextStyle(
-                              color: Colors.grey.shade500,
-                              fontSize: 14,
-                            ),
+                            hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
                             border: InputBorder.none,
+                            fillColor: Colors.transparent,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            contentPadding: EdgeInsets.zero,
                           ),
                         ),
                       ),
-                      // ปุ่มล้างข้อความ (ถ้ามีการพิมพ์)
                       if (_searchController.text.isNotEmpty)
                         GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              _searchController.clear();
-                            });
-                          },
-                          child: Icon(
-                            Icons.close,
-                            color: Colors.grey.shade400,
-                            size: 20,
+                          onTap: () => setState(() => _searchController.clear()),
+                          child: Container(
+                            width: 24,
+                            height: 24,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade200,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(Icons.close, color: Colors.grey.shade500, size: 14),
                           ),
                         ),
                     ],
@@ -186,104 +186,75 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
 
-          // ---------------------------------------------------------
-          // เนื้อหาหลัก (ตัวกรอง + ผลลัพธ์)
-          // ---------------------------------------------------------
+          // Body
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'คุณกำลังมองหาอะไรอยู่?',
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF1A1A2E),
                     ),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _buildChip(
-                          'อาหารคลีน',
-                          _selectedCategory,
-                          (val) => setState(() => _selectedCategory = val),
-                        ),
-                        _buildChip(
-                          'แคลอรี่ต่ำ',
-                          _selectedCategory,
-                          (val) => setState(() => _selectedCategory = val),
-                        ),
-                        _buildChip(
-                          'สุขภาพดี',
-                          _selectedCategory,
-                          (val) => setState(() => _selectedCategory = val),
-                        ),
+                        _buildChip('อาหารคลีน', _selectedCategory, (val) => setState(() => _selectedCategory = val)),
+                        _buildChip('แคลอรี่ต่ำ', _selectedCategory, (val) => setState(() => _selectedCategory = val)),
+                        _buildChip('สุขภาพดี', _selectedCategory, (val) => setState(() => _selectedCategory = val)),
                       ],
                     ),
                   ),
-                  SizedBox(height: 25),
+                  const SizedBox(height: 20),
 
-                  Text(
+                  const Text(
                     'ตัวกรองสุขภาพ',
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF1A1A2E),
                     ),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _buildChip(
-                          'แคลอรี่ต่ำ',
-                          _selectedHealthFilter,
-                          (val) => setState(() => _selectedHealthFilter = val),
-                        ),
-                        _buildChip(
-                          'โปรตีนสูง',
-                          _selectedHealthFilter,
-                          (val) => setState(() => _selectedHealthFilter = val),
-                          isOrange: true,
-                        ),
-                        _buildChip(
-                          'ปราศจากกลูเตน',
-                          _selectedHealthFilter,
-                          (val) => setState(() => _selectedHealthFilter = val),
-                        ),
+                        _buildChip('แคลอรี่ต่ำ', _selectedHealthFilter, (val) => setState(() => _selectedHealthFilter = val)),
+                        _buildChip('โปรตีนสูง', _selectedHealthFilter, (val) => setState(() => _selectedHealthFilter = val), isOrange: true),
+                        _buildChip('ปราศจากกลูเตน', _selectedHealthFilter, (val) => setState(() => _selectedHealthFilter = val)),
                       ],
                     ),
                   ),
-                  SizedBox(height: 25),
+                  const SizedBox(height: 24),
 
-                  // ---------------------------------------------------------
-                  // แสดงผลลัพธ์
-                  // ---------------------------------------------------------
                   if (results.isEmpty)
                     Center(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 40.0),
+                        padding: const EdgeInsets.only(top: 40),
                         child: Column(
                           children: [
-                            Icon(
-                              Icons.search_rounded,
-                              size: 60,
-                              color: Colors.grey.shade300,
+                            Container(
+                              width: 80,
+                              height: 80,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF5F5F5),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.search_rounded, size: 40, color: Colors.grey.shade300),
                             ),
-                            SizedBox(height: 15),
+                            const SizedBox(height: 16),
                             Text(
                               'พิมพ์ชื่อเมนู หรือเลือกตัวกรอง\nเพื่อค้นหาร้านอาหารที่เหมาะกับคุณ',
                               textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.grey.shade500,
-                                fontSize: 14,
-                              ),
+                              style: TextStyle(color: Colors.grey.shade500, fontSize: 14, height: 1.5),
                             ),
                           ],
                         ),
@@ -292,11 +263,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   else
                     ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: results.length,
-                      itemBuilder: (context, index) {
-                        return _buildRestaurantCard(results[index], context);
-                      },
+                      itemBuilder: (context, index) => _buildRestaurantCard(results[index], context),
                     ),
                 ],
               ),
@@ -307,37 +276,36 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  // --- Widgets ย่อย ---
-
-  // ปรับแก้ระบบ Toggle ชิป (ถ้ากดซ้ำให้ยกเลิกการเลือก)
-  Widget _buildChip(
-    String label,
-    String selectedValue,
-    Function(String) onTap, {
-    bool isOrange = false,
-  }) {
+  Widget _buildChip(String label, String selectedValue, Function(String) onTap, {bool isOrange = false}) {
     bool isSelected = selectedValue == label;
+    final Color selectedColor = isOrange ? const Color(0xFFFF823A) : const Color(0xFF6B4EFF);
+
     return GestureDetector(
-      onTap: () {
-        // ถ้ากดตัวเดิม ให้เคลียร์ค่าเป็นค่าว่าง (Deselect) แต่ถ้ากดตัวใหม่ให้อัปเดตค่า
-        onTap(isSelected ? '' : label);
-      },
-      child: Container(
-        margin: EdgeInsets.only(right: 10),
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      onTap: () => onTap(isSelected ? '' : label),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.only(right: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected
-              ? (isOrange ? Color(0xFFF2A900) : Colors.grey.shade300)
-              : Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(20),
+          color: isSelected ? selectedColor : Colors.white,
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
-            color: isSelected ? Colors.transparent : Colors.grey.shade200,
+            color: isSelected ? selectedColor : Colors.grey.shade300,
           ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: selectedColor.withOpacity(0.25),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  )
+                ]
+              : [],
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected && isOrange ? Colors.white : Colors.black87,
+            color: isSelected ? Colors.white : Colors.grey.shade700,
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),
@@ -346,20 +314,18 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  // การ์ดร้านอาหาร (เพิ่มป้ายเตือน AI Note)
   Widget _buildRestaurantCard(Map<String, dynamic> data, BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 15),
-      padding: EdgeInsets.all(15),
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
-            blurRadius: 10,
-            offset: Offset(0, 4),
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -370,55 +336,49 @@ class _SearchScreenState extends State<SearchScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
                 child: Image.network(
                   data['image'],
-                  width: 80,
-                  height: 80,
+                  width: 85,
+                  height: 85,
                   fit: BoxFit.cover,
-                  // เพิ่ม errorBuilder ดักจับกรณีรูปโหลดไม่ขึ้น
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 80,
-                      height: 80,
-                      color: Colors.grey.shade200,
-                      child: Icon(
-                        Icons.image_not_supported,
-                        color: Colors.grey.shade400,
-                      ),
-                    );
-                  },
+                  errorBuilder: (_, __, ___) => Container(
+                    width: 85,
+                    height: 85,
+                    color: Colors.grey.shade200,
+                    child: Icon(Icons.image_not_supported, color: Colors.grey.shade400),
+                  ),
                 ),
               ),
-              SizedBox(width: 15),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       data['name'],
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1A1A2E),
                       ),
                     ),
-                    SizedBox(height: 4),
-                    Text(
-                      data['type'],
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey.shade600,
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF5F5F5),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        data['type'],
+                        style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
                       ),
                     ),
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
                     Text(
                       data['desc'],
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey.shade500,
-                        height: 1.3,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.grey.shade500, height: 1.4),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -428,31 +388,35 @@ class _SearchScreenState extends State<SearchScreen> {
             ],
           ),
 
-          // -------------------------------------------------------------
-          // เช็คว่ามีข้อความแนะนำจาก AI หรือไม่ (ถ้ามีให้แสดงกรอบสีส้มอ่อน)
-          // -------------------------------------------------------------
           if (data.containsKey('aiNote') && data['aiNote'] != null) ...[
-            SizedBox(height: 15),
+            const SizedBox(height: 12),
             Container(
-              padding: EdgeInsets.all(10),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Color(0xFFFFF3E0), // สีส้มอ่อน
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Color(0xFFFFCC80)),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFFFF8E1), Color(0xFFFFF3CD)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFFFCC80), width: 1),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.smart_toy, size: 18, color: Color(0xFFFF823A)),
-                  SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF823A).withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Icon(Icons.smart_toy_rounded, size: 16, color: Color(0xFFFF823A)),
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       data['aiNote'],
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.orange.shade900,
-                        height: 1.4,
-                      ),
+                      style: const TextStyle(fontSize: 12, color: Color(0xFF7A5000), height: 1.5),
                     ),
                   ),
                 ],
@@ -460,12 +424,11 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ],
 
-          SizedBox(height: 15),
+          const SizedBox(height: 12),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: InkWell(
+                child: GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
@@ -481,12 +444,13 @@ class _SearchScreenState extends State<SearchScreen> {
                     );
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Color(0xFF6B4EFF)),
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFF6B4EFF).withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFF6B4EFF).withOpacity(0.3)),
                     ),
-                    child: Row(
+                    child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
@@ -497,31 +461,35 @@ class _SearchScreenState extends State<SearchScreen> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        SizedBox(width: 5),
-                        Icon(
-                          Icons.arrow_forward,
-                          size: 16,
-                          color: Color(0xFF6B4EFF),
-                        ),
+                        SizedBox(width: 4),
+                        Icon(Icons.arrow_forward_rounded, size: 15, color: Color(0xFF6B4EFF)),
                       ],
                     ),
                   ),
                 ),
               ),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: Color(0xFFF3F0FF),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  'สุขภาพ ${data['score']}',
-                  style: TextStyle(
-                    color: Color(0xFF6B4EFF),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF8B6FFF), Color(0xFF6B4EFF)],
                   ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.star_rounded, color: Colors.white, size: 14),
+                    const SizedBox(width: 4),
+                    Text(
+                      data['score'],
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

@@ -3,8 +3,7 @@ import 'restaurant_detail.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  final String
-  userName; // คงตัวแปรนี้ไว้เพื่อรับค่าจากหน้า Login หรือ AI Intro จะได้ไม่ Error
+  final String userName;
 
   HomeScreen({required this.userName});
 
@@ -13,197 +12,223 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // ข้อมูลจำลองสำหรับร้านอาหาร
   final List<Map<String, String>> restaurants = [
     {
       'name': 'ร้านอร่อยเพื่อสุขภาพ',
       'type': 'อาหารไทย & คลีน',
       'rating': '4.8',
-      'image':
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
     },
     {
       'name': 'The Green Bowl Cafe',
       'type': 'มังสวิรัติ & วีแกน',
       'rating': '4.5',
-      'image':
-          'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
     },
     {
       'name': 'สลัดคุณยาย',
       'type': 'สลัด & เครื่องดื่ม',
       'rating': '4.9',
-      'image':
-          'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // ---------------------------------------------------------
-            // 1. ส่วนหัว (Header) โลโก้ + ช่องค้นหา (ลบคำทักทายออกแล้ว)
-            // ---------------------------------------------------------
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              decoration: BoxDecoration(
-                color: Color(0xFFFFD180), // พื้นหลังสีส้มอ่อน
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(20),
-                  bottomRight: Radius.circular(20),
-                ),
+      backgroundColor: const Color(0xFFF9FAFB),
+      body: Column(
+        children: [
+          // Header
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFFFFE082), Color(0xFFFFD180)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start, // จัดโลโก้ให้ชิดซ้าย
-                children: [
-                  // โลโก้แอป
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color(0xFFFF823A),
-                      image: DecorationImage(
-                        image: AssetImage('assets/Logo.png'),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 15),
-                  // ช่องค้นหา
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 15),
-                    height: 45,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.search, color: Colors.grey),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            readOnly: true,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => SearchScreen(),
-                                ),
-                              );
-                            },
-                            decoration: InputDecoration(
-                              hintText: 'ค้นหาร้านอาหารหรือเมนูสุขภาพ',
-                              hintStyle: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              border: InputBorder.none,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(28),
+                bottomRight: Radius.circular(28),
               ),
             ),
-
-            // พื้นที่หลักที่เลื่อนได้
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ---------------------------------------------------------
-                    // 2. หมวดหมู่ (Categories)
-                    // ---------------------------------------------------------
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _buildCategoryIcon(
-                          Icons.rice_bowl,
-                          'Rice',
-                          Color(0xFFE1BEE7),
+                        // Logo
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.12),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                            image: const DecorationImage(
+                              image: AssetImage('assets/Logo.png'),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
-                        _buildCategoryIcon(
-                          Icons.eco,
-                          'Healthy',
-                          Color(0xFFC8E6C9),
-                        ),
-                        _buildCategoryIcon(
-                          Icons.local_cafe,
-                          'Drink',
-                          Color(0xFFB3E5FC),
+                        // Greeting
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'สวัสดี, ${widget.userName}!',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF6B4500),
+                              ),
+                            ),
+                            const Text(
+                              'ค้นหาเมนูสุขภาพวันนี้',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF9A6B00),
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                    SizedBox(height: 15),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        'View all',
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
+                    const SizedBox(height: 16),
+                    // Search bar
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => SearchScreen()),
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.06),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.search_rounded, color: Colors.grey.shade400, size: 22),
+                            const SizedBox(width: 12),
+                            Text(
+                              'ค้นหาร้านอาหารหรือเมนูสุขภาพ',
+                              style: TextStyle(
+                                color: Colors.grey.shade400,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    SizedBox(height: 10),
-
-                    // ---------------------------------------------------------
-                    // 3. รายการร้านอาหาร
-                    // ---------------------------------------------------------
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: restaurants.length,
-                      itemBuilder: (context, index) {
-                        final restaurant = restaurants[index];
-                        return _buildRestaurantCard(restaurant, context);
-                      },
                     ),
                   ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+
+          // Main content
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Categories
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _buildCategoryIcon(Icons.rice_bowl_rounded, 'Rice', const Color(0xFFEDE7F6), const Color(0xFF7E57C2)),
+                      _buildCategoryIcon(Icons.eco_rounded, 'Healthy', const Color(0xFFE8F5E9), const Color(0xFF43A047)),
+                      _buildCategoryIcon(Icons.local_cafe_rounded, 'Drink', const Color(0xFFE3F2FD), const Color(0xFF1E88E5)),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'View all',
+                      style: TextStyle(
+                        color: const Color(0xFFFF823A),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Section title
+                  const Text(
+                    'ร้านอาหารแนะนำ',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF1A1A2E),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // Restaurant list
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: restaurants.length,
+                    itemBuilder: (context, index) {
+                      return _buildRestaurantCard(restaurants[index], context);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  // ฟังก์ชันสร้างไอคอนหมวดหมู่
-  Widget _buildCategoryIcon(IconData icon, String title, Color bgColor) {
+  Widget _buildCategoryIcon(IconData icon, String title, Color bgColor, Color iconColor) {
     return Column(
       children: [
         Container(
-          width: 60,
-          height: 60,
+          width: 64,
+          height: 64,
           decoration: BoxDecoration(
             color: bgColor,
             shape: BoxShape.circle,
-            border: Border.all(color: Colors.white, width: 2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black12,
-                blurRadius: 4,
-                offset: Offset(0, 2),
+                color: iconColor.withOpacity(0.15),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: Icon(icon, size: 30, color: Colors.black87),
+          child: Icon(icon, size: 30, color: iconColor),
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Text(
           title,
           style: TextStyle(
@@ -216,118 +241,107 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ฟังก์ชันสร้างการ์ดร้านอาหาร (เพิ่มปุ่มกดไปหน้ารายละเอียด)
-  Widget _buildRestaurantCard(
-    Map<String, String> restaurant,
-    BuildContext context,
-  ) {
+  Widget _buildRestaurantCard(Map<String, String> restaurant, BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // เมื่อผู้ใช้กดที่รูปภาพร้านอาหาร จะเด้งไปหน้ารายละเอียดร้านทันที
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) =>
-                RestaurantDetailScreen(restaurant: restaurant),
+            builder: (context) => RestaurantDetailScreen(restaurant: restaurant),
           ),
         );
       },
       child: Container(
-        margin: EdgeInsets.only(bottom: 15),
-        height: 200,
+        margin: const EdgeInsets.only(bottom: 16),
+        height: 210,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(20),
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black12,
-              blurRadius: 5,
-              offset: Offset(0, 3),
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ส่วนรูปภาพ
-            Expanded(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(15),
-                      topRight: Radius.circular(15),
-                    ),
-                    child: Image.network(
-                      restaurant['image']!,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Image
+              Image.network(
+                restaurant['image']!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(color: Colors.grey.shade200),
+              ),
+              // Gradient overlay
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.transparent, Color(0xCC000000)],
+                    stops: [0.4, 1.0],
                   ),
-                  // ไล่สีดำให้ตัวหนังสือมองเห็นชัดขึ้น
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(15),
-                        topRight: Radius.circular(15),
+                ),
+              ),
+              // Content
+              Positioned(
+                bottom: 16,
+                left: 16,
+                right: 16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Rating badge
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withOpacity(0.9),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [
-                          Colors.black.withOpacity(0.7),
-                          Colors.transparent,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.star_rounded, color: Colors.white, size: 14),
+                          const SizedBox(width: 3),
+                          Text(
+                            restaurant['rating']!,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                  // ชื่อร้านและเรตติ้งที่ซ้อนบนรูป
-                  Positioned(
-                    bottom: 10,
-                    left: 15,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(Icons.star, color: Colors.amber, size: 16),
-                            SizedBox(width: 4),
-                            Text(
-                              restaurant['rating']!,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          restaurant['name']!,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
+                    const SizedBox(height: 6),
+                    Text(
+                      restaurant['name']!,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.3,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            // ส่วนข้อความด้านล่างรูป (ประเภทร้าน)
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Text(
-                restaurant['type']!,
-                style: TextStyle(
-                  color: Colors.grey.shade600,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                    const SizedBox(height: 3),
+                    Text(
+                      restaurant['type']!,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.8),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
