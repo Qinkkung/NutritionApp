@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'profile_setup.dart'; // นำเข้าหน้า Profile Setup
+import 'profile_setup.dart';
 
 class RegisterScreen extends StatefulWidget {
   @override
@@ -8,7 +8,6 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -19,35 +18,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _checkUsername(String value) {
     if (RegExp(r'[ก-๙เแโใไะาอิอีอึอือุอู]').hasMatch(value)) {
-      setState(() {
-        _usernameError = 'กรุณาใช้ชื่อผู้ใช้เป็นภาษาอังกฤษเท่านั้น';
-      });
+      setState(() => _usernameError = 'กรุณาใช้ชื่อผู้ใช้เป็นภาษาอังกฤษเท่านั้น');
     } else {
-      setState(() {
-        _usernameError = null;
-      });
+      setState(() => _usernameError = null);
     }
   }
 
   void _handleRegister() {
-    if (_formKey.currentState!.validate() &&
-        _isAccepted &&
-        _usernameError == null) {
+    if (_formKey.currentState!.validate() && _isAccepted && _usernameError == null) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => ProfileSetupScreen()),
       );
     } else if (!_isAccepted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'กรุณายอมรับข้อตกลงและเงื่อนไขก่อนดำเนินการต่อ',
-            style: TextStyle(
-              fontFamily: 'MyCustomFont',
-            ), // แก้เป็น MyCustomFont
-          ),
-          backgroundColor: Colors.red.shade400,
-        ),
+        const SnackBar(content: Text('กรุณายอมรับข้อตกลงและเงื่อนไขก่อนดำเนินการต่อ')),
       );
     }
   }
@@ -55,296 +40,193 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF9FAFB),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back_ios_new, color: Color(0xFF1A1A2E), size: 20),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        padding: const EdgeInsets.symmetric(horizontal: 28.0),
         child: Form(
           key: _formKey,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 10),
+              const SizedBox(height: 4),
 
-              // 1. โลโก้แอปพลิเคชัน (ตามที่พี่ออกแบบไว้)
+              // Logo
               Container(
-                width: 80,
-                height: 80,
+                width: 88,
+                height: 88,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Color(0xFFFF823A),
-                  image: DecorationImage(
-                    image: AssetImage('assets/Logo.png'),
-                    fit: BoxFit.cover,
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFFFAA6E), Color(0xFFFF6B1A)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  border: Border.all(color: Color(0xFFFF823A), width: 2),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 10,
-                      offset: Offset(0, 5),
+                      color: const Color(0xFFFF823A).withOpacity(0.35),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
-              ),
-              SizedBox(height: 30),
-
-              // 2. ส่วนหัวข้อความ
-              Text(
-                'Nice to see you',
-                style: TextStyle(
-                  fontFamily: 'MyCustomFont', // แก้เป็น MyCustomFont
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.black87,
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: AssetImage('assets/Logo.png'),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
                 ),
               ),
-              SizedBox(height: 8),
+              const SizedBox(height: 20),
+
+              const Text(
+                'Nice to see you',
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1A1A2E),
+                  letterSpacing: -0.5,
+                ),
+              ),
+              const SizedBox(height: 6),
               Text(
                 'สร้างบัญชีของคุณ',
                 style: TextStyle(
-                  fontFamily: 'MyCustomFont', // แก้เป็น MyCustomFont
-                  fontSize: 16,
+                  fontSize: 14,
                   color: Colors.grey.shade500,
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 36),
 
-              // 3. ช่องกรอกชื่อผู้ใช้ (Username)
+              // Username field
               TextFormField(
                 controller: _usernameController,
                 onChanged: _checkUsername,
-                style: TextStyle(
-                  fontFamily: 'MyCustomFont',
-                ), // แก้เป็น MyCustomFont
                 decoration: InputDecoration(
-                  hintText: 'ชื่อผู้ใช้',
-                  hintStyle: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontFamily: 'MyCustomFont',
-                  ),
-                  prefixIcon: Icon(
-                    Icons.person_outline,
-                    color: Colors.grey.shade400,
-                  ),
+                  labelText: 'ชื่อผู้ใช้',
+                  prefixIcon: const Icon(Icons.person_outline, size: 20, color: Color(0xFFAAAAAA)),
                   errorText: _usernameError,
-                  errorStyle: TextStyle(
-                    fontFamily: 'MyCustomFont',
-                    color: Colors.red.shade400,
-                  ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 18),
-                  filled: true,
-                  fillColor: Colors.white,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Color(0xFF38B6FF)),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.red.shade300),
-                  ),
-                  focusedErrorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.red.shade400),
-                  ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'กรุณากรอกชื่อผู้ใช้';
-                  }
+                  if (value == null || value.isEmpty) return 'กรุณากรอกชื่อผู้ใช้';
                   return null;
                 },
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 16),
 
-              // 4. ช่องกรอกอีเมล (Email)
+              // Email field
               TextFormField(
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
-                style: TextStyle(
-                  fontFamily: 'MyCustomFont',
-                ), // แก้เป็น MyCustomFont
-                decoration: InputDecoration(
-                  hintText: 'อีเมล',
-                  hintStyle: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontFamily: 'MyCustomFont',
-                  ),
-                  prefixIcon: Icon(
-                    Icons.email_outlined,
-                    color: Colors.grey.shade400,
-                  ),
-                  errorStyle: TextStyle(
-                    fontFamily: 'MyCustomFont',
-                    color: Colors.red.shade400,
-                  ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 18),
-                  filled: true,
-                  fillColor: Colors.white,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Color(0xFF38B6FF)),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.red.shade300),
-                  ),
+                decoration: const InputDecoration(
+                  labelText: 'อีเมล',
+                  prefixIcon: Icon(Icons.email_outlined, size: 20, color: Color(0xFFAAAAAA)),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'กรุณากรอกอีเมล';
-                  } else if (!value.contains('@')) {
-                    return 'รูปแบบอีเมลไม่ถูกต้อง';
-                  }
+                  if (value == null || value.isEmpty) return 'กรุณากรอกอีเมล';
+                  if (!value.contains('@')) return 'รูปแบบอีเมลไม่ถูกต้อง';
                   return null;
                 },
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 16),
 
-              // 5. ช่องกรอกรหัสผ่าน (Password)
+              // Password field
               TextFormField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
-                style: TextStyle(
-                  fontFamily: 'MyCustomFont',
-                ), // แก้เป็น MyCustomFont
                 decoration: InputDecoration(
-                  hintText: 'รหัสผ่าน',
-                  hintStyle: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontFamily: 'MyCustomFont',
-                  ),
-                  prefixIcon: Icon(
-                    Icons.lock_outline,
-                    color: Colors.grey.shade400,
-                  ),
-                  errorStyle: TextStyle(
-                    fontFamily: 'MyCustomFont',
-                    color: Colors.red.shade400,
-                  ),
+                  labelText: 'รหัสผ่าน',
+                  prefixIcon: const Icon(Icons.lock_outline, size: 20, color: Color(0xFFAAAAAA)),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
+                      _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                       color: Colors.grey.shade400,
+                      size: 20,
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
-                  ),
-                  contentPadding: EdgeInsets.symmetric(vertical: 18),
-                  filled: true,
-                  fillColor: Colors.white,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Color(0xFF38B6FF)),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(color: Colors.red.shade300),
+                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                   ),
                 ),
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'กรุณากรอกรหัสผ่าน';
-                  } else if (value.length < 6) {
-                    return 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
-                  }
+                  if (value == null || value.isEmpty) return 'กรุณากรอกรหัสผ่าน';
+                  if (value.length < 6) return 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
                   return null;
                 },
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-              // 6. ส่วนยอมรับข้อตกลงและเงื่อนไข
-              Row(
-                children: [
-                  Checkbox(
-                    value: _isAccepted,
-                    activeColor: Color(0xFF38B6FF),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
+              // Terms & Conditions
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF5F5F5),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Checkbox(
+                      value: _isAccepted,
+                      activeColor: const Color(0xFF38B6FF),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                      onChanged: (value) => setState(() => _isAccepted = value ?? false),
                     ),
-                    onChanged: (value) {
-                      setState(() {
-                        _isAccepted = value ?? false;
-                      });
-                    },
-                  ),
-                  Expanded(
-                    child: RichText(
-                      text: TextSpan(
-                        text: 'ฉันยอมรับ ',
-                        style: TextStyle(
-                          color: Colors.black87,
-                          fontSize: 14,
-                          fontFamily: 'MyCustomFont',
-                        ), // แก้เป็น MyCustomFont
-                        children: [
-                          TextSpan(
-                            text: 'ข้อตกลงและเงื่อนไข',
-                            style: TextStyle(
-                              color: Color(0xFF38B6FF),
-                              fontWeight: FontWeight.w500,
-                              fontFamily: 'MyCustomFont',
-                            ), // แก้เป็น MyCustomFont
+                    Expanded(
+                      child: RichText(
+                        text: TextSpan(
+                          text: 'ฉันยอมรับ ',
+                          style: TextStyle(
+                            color: Colors.grey.shade700,
+                            fontSize: 13,
+                            fontFamily: 'MyCustomFont',
                           ),
-                        ],
+                          children: const [
+                            TextSpan(
+                              text: 'ข้อตกลงและเงื่อนไข',
+                              style: TextStyle(
+                                color: Color(0xFF38B6FF),
+                                fontWeight: FontWeight.w600,
+                                fontFamily: 'MyCustomFont',
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              SizedBox(height: 30),
+              const SizedBox(height: 28),
 
-              // 7. ปุ่มดำเนินการต่อ
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _handleRegister,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFFFF823A),
-                    padding: EdgeInsets.symmetric(vertical: 18),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
+                    backgroundColor: const Color(0xFFFF823A),
+                    padding: const EdgeInsets.symmetric(vertical: 17),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
                   ),
-                  child: Text(
+                  child: const Text(
                     'ดำเนินการต่อ',
-                    style: TextStyle(
-                      fontFamily: 'MyCustomFont', // แก้เป็น MyCustomFont
-                      fontSize: 18,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
             ],
           ),
         ),

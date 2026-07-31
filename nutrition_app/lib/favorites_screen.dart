@@ -6,106 +6,104 @@ class FavoritesScreen extends StatefulWidget {
 }
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
-  // จำลองข้อมูลรายการโปรด
   final List<Map<String, String>> favoriteItems = [
     {
       'name': 'ข้าวเหนียวหมูปิ้ง',
       'shop': 'ร้านหมูปิ้งเมืองนนท์',
-      'desc':
-          'อาหารไขมันสูง แคลอรี่ต่ำ', // ตามรูปเรฟเฟอเรนซ์ (แม้หมูปิ้งจริงๆ แคลจะสูงก็ตาม 555)
-      'image':
-          'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&q=80',
+      'desc': 'อาหารไขมันสูง แคลอรี่ต่ำ',
+      'image': 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&q=80',
       'isFavorite': 'true',
     },
     {
       'name': 'ไข่ลูกเขย',
       'shop': 'ร้านข้าวแกงป้ากะเทย',
       'desc': 'อาหารโปรตีนสูง รสชาติหวานนำ',
-      'image':
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
       'isFavorite': 'true',
     },
     {
       'name': 'น้ำตกเนื้อ',
       'shop': 'ร้านลาบยายมิด',
       'desc': 'อาหารโปรตีนสูง รสเผ็ด จัดจ้าน',
-      'image':
-          'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
       'isFavorite': 'true',
     },
     {
       'name': 'ข้าวแกงกะหรี่ ไก่ทอด',
       'shop': 'ร้านครัวลุงหมี',
       'desc': 'อาหารโปรตีนสูง โซเดียมสูง',
-      'image':
-          'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80',
       'isFavorite': 'true',
     },
     {
       'name': 'ข้าวมันไก่ผสม',
       'shop': 'ร้านข้าวมันไก่นายพันธุ์',
       'desc': 'อาหารโปรตีนสูง ไขมันต่ำ(ไก่ต้มไม่หนัง)',
-      'image':
-          'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
+      'image': 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500&q=80',
       'isFavorite': 'true',
     },
   ];
 
-  // ตัวแปรสำหรับ Filter ที่เลือก
   String selectedFilter = 'รวม';
   final List<String> filters = ['รวม', 'ที่เพิ่มใหม่', 'ประเภท', 'ร้านอาหาร'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF9FAFB),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Text(
+        title: const Text(
           'Favorites',
           style: TextStyle(
-            color: Colors.black87,
-            fontWeight: FontWeight.bold,
+            color: Color(0xFF1A1A2E),
+            fontWeight: FontWeight.w700,
             fontSize: 22,
           ),
         ),
         actions: [
-          IconButton(
-            icon: Icon(Icons.search, color: Colors.grey.shade600),
-            onPressed: () {
-              // TODO: เปิดช่องค้นหา
-            },
+          Container(
+            margin: const EdgeInsets.only(right: 16),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF5F5F5),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: IconButton(
+              icon: Icon(Icons.search_rounded, color: Colors.grey.shade600, size: 22),
+              onPressed: () {},
+            ),
           ),
-          SizedBox(width: 10),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: const Color(0xFFEEEEEE)),
+        ),
       ),
       body: Column(
         children: [
-          // 1. แถบ Filter ด้านบน
+          // Filter chips
           Container(
-            height: 50,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 15),
-              itemCount: filters.length,
-              itemBuilder: (context, index) {
-                return _buildFilterChip(filters[index]);
-              },
+            color: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: SizedBox(
+              height: 38,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: filters.length,
+                itemBuilder: (context, index) => _buildFilterChip(filters[index]),
+              ),
             ),
           ),
-          SizedBox(height: 10),
 
-          // 2. รายการอาหารโปรด
+          // List
           Expanded(
             child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               itemCount: favoriteItems.length,
-              separatorBuilder: (context, index) =>
-                  SizedBox(height: 15), // ระยะห่างระหว่างรายการ
-              itemBuilder: (context, index) {
-                return _buildFavoriteItem(favoriteItems[index], index);
-              },
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
+              itemBuilder: (context, index) => _buildFavoriteItem(favoriteItems[index], index),
             ),
           ),
         ],
@@ -113,100 +111,139 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     );
   }
 
-  // --- Widget ย่อย ---
-
-  // ปุ่ม Filter
   Widget _buildFilterChip(String label) {
     bool isSelected = selectedFilter == label;
-    return Padding(
-      padding: const EdgeInsets.only(right: 10),
-      child: ChoiceChip(
-        label: Text(label),
-        labelStyle: TextStyle(
-          color: isSelected ? Colors.black87 : Colors.grey.shade600,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-        ),
-        backgroundColor: Colors.grey.shade100,
-        selectedColor: Colors.grey.shade300, // สีเทาอ่อนตอนเลือก
-        shape: RoundedRectangleBorder(
+    return GestureDetector(
+      onTap: () => setState(() => selectedFilter = label),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFFF823A) : Colors.white,
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide.none,
+          border: Border.all(
+            color: isSelected ? const Color(0xFFFF823A) : Colors.grey.shade300,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: const Color(0xFFFF823A).withOpacity(0.25),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  )
+                ]
+              : [],
         ),
-        selected: isSelected,
-        onSelected: (selected) {
-          setState(() {
-            selectedFilter = label;
-          });
-        },
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Colors.grey.shade700,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
 
-  // รายการอาหารแต่ละบรรทัด
   Widget _buildFavoriteItem(Map<String, String> item, int index) {
     bool isFav = item['isFavorite'] == 'true';
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        // รูปภาพ
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Image.network(
-            item['image']!,
-            width: 75,
-            height: 75,
-            fit: BoxFit.cover,
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
-        ),
-        SizedBox(width: 15),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Image
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.network(
+              item['image']!,
+              width: 80,
+              height: 80,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                width: 80,
+                height: 80,
+                color: Colors.grey.shade200,
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
 
-        // ข้อมูลข้อความ
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item['name']!,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+          // Text info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item['name']!,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1A1A2E),
+                  ),
                 ),
-              ),
-              SizedBox(height: 2),
-              Text(
-                item['shop']!,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey.shade600,
-                  fontWeight: FontWeight.w500,
+                const SizedBox(height: 3),
+                Text(
+                  item['shop']!,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.grey.shade600,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-              SizedBox(height: 2),
-              Text(
-                item['desc']!,
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF5F5F5),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    item['desc']!,
+                    style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
 
-        // ปุ่มหัวใจ (สีม่วง)
-        IconButton(
-          icon: Icon(
-            isFav ? Icons.favorite : Icons.favorite_border,
-            color: Color(0xFF6B4EFF), // สีม่วงตามรูป
-            size: 26,
+          // Favorite button
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: isFav ? const Color(0xFF6B4EFF).withOpacity(0.1) : Colors.grey.shade100,
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              icon: Icon(
+                isFav ? Icons.favorite_rounded : Icons.favorite_outline,
+                color: const Color(0xFF6B4EFF),
+                size: 20,
+              ),
+              onPressed: () {
+                setState(() {
+                  favoriteItems[index]['isFavorite'] = isFav ? 'false' : 'true';
+                });
+              },
+            ),
           ),
-          onPressed: () {
-            setState(() {
-              // สลับสถานะหัวใจ
-              favoriteItems[index]['isFavorite'] = isFav ? 'false' : 'true';
-            });
-          },
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
